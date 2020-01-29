@@ -1,2 +1,2 @@
-Welcome to the jdate wiki!
+Welcome to the Sdate wiki!
 Soon ...
