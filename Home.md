@@ -1,2 +1,1 @@
-Welcome to the Sdate wiki!
-Soon ...
+Welcome to the Solar Hijri wiki!
