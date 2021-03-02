@@ -1,0 +1,2820 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta, title, CSS, favicons, etc. -->
+    <meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DATE/TIME for jalali">
+<meta name="author" content="Mohammad Amanalikhani">
+
+<title>
+  
+    DATE &middot; TIME
+  
+</title>
+<!-- Bootstrap core CSS -->
+<link href="./dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Documentation extras -->
+<link href="./docs-assets/css/docs.css" rel="stylesheet">
+<link href="./docs-assets/css/pygments-manni.css" rel="stylesheet">
+<!--[if lt IE 9]><script src="../docs-assets/js/ie8-responsive-file-warning.js"></script><![endif]-->
+
+<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+  <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+  <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+<![endif]-->
+
+<!-- Favicons -->
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="./docs-assets/ico/apple-touch-icon-144-precomposed.png">
+                               <link rel="shortcut icon" href="./docs-assets/ico/favicon.png">
+
+<!-- <script>
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-146052-10']);
+  _gaq.push(['_trackPageview']);
+  (function() {
+    var ga = document.createElement('script'); ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+</script> -->
+
+
+<link rel="stylesheet" href="./highlight/styles/monokai.css">
+<script src="./highlight/highlight.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+
+
+  </head>
+  <body>
+    <a class="sr-only" href="#content">برو به قسمت مطالب</a>
+
+    <!-- Docs master nav -->
+    <header class="navbar navbar-inverse navbar-fixed-top bs-docs-nav" role="banner">
+  <div class="container">
+    <div class="navbar-header">
+      <button class="navbar-toggle" type="button" data-toggle="collapse" data-target=".bs-navbar-collapse">
+        <span class="sr-only">منو ها</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a href="../" class="navbar-brand">Date and Time</a>
+    </div>
+    <nav class="collapse navbar-collapse bs-navbar-collapse" role="navigation">
+      <ul class="nav navbar-nav">
+        <li class="active">
+          <a href="./index.html">تاریخ و زمان</a>
+        </li>
+        <li>
+          <a href="../jdate">format date time php</a>
+        </li>
+        <li>
+          <a href="../timezone">format date time zone php</a>
+        </li>
+        <li>
+          <a href="#9">نظر و پیشنهاد و ...</a>
+        </li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+          <a href="http://akhi.ir">درباره من</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+    <!-- Docs page layout -->
+    <div class="bs-header" id="content">
+      <div class="container">
+        <h1>تاریخ و زمان هجری شمسی</h1>
+        <p>راهنمای برنامه JDATE.php</p>
+        <!-- <div id="carbonads-container"><div class="carbonad"><div id="azcarbon"></div><script>var z = document.createElement("script"); z.async = true; z.src = "http://engine.carbonads.com/z/32341/azcarbon_2_1_0_HORIZ"; var s = document.getElementsByTagName("script")[0]; s.parentNode.insertBefore(z, s);</script></div></div> -->
+
+      </div>
+    </div>
+
+<!--     <!-- Callout for the old docs link --/>
+    <div class="bs-old-docs">
+  <div class="container">
+    <strong>
+      <a href="../2.3.2/">Looking for Bootstrap 2.3.2 docs?</a>
+    </strong>
+    We've moved it to a new home while we push forward with Bootstrap 3. <a href="http://blog.getbootstrap.com/">Read the blog</a> for details.
+  </div>
+</div> -->
+
+
+    <div class="container bs-docs-container">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="bs-sidebar hidden-print" role="complementary">
+            <ul class="nav bs-sidenav">
+              
+                <li>
+  <a href="#1">مقدمه</a>
+  <ul class="nav">
+    <li><a href="#1-1">سال شمسی حقیقی</a></li>
+    <li><a href="#1-2">تقویم هجری شمسی بُرجی</a></li>
+	<li><a href="#1-3">تقویم هجری شمسی</a></li>
+	<li><a href="#1-4">برتریهای تقویم هجری شمسی</a></li>
+	<li><a href="#1-5">منابع</a></li>
+  </ul>
+</li>
+<li>
+  <a href="#2">JDate/Time</a>
+  <ul class="nav">
+    <li><a href="#listofconst">لیست ثابت ها</a></li>
+    <li><a href="#listoffunction">لیست توابع</a></li>
+    <li><a href="#listofclass">لیست کلاس ها</a></li>
+  </ul>
+</li>
+<li>
+  <a href="#3">توابع</a>
+  <ul class="nav">
+    <li><a href="#3-fdate">jfdate</a></li>
+    <li><a href="#3-checkdate">jcheckdate</a></li>
+    <li><a href="#3-checktime">jchecktime</a></li>
+    <li><a href="#3-time">jtime</a></li>
+    <li><a href="#3-strtotime">jstrtotime</a></li>
+    <li><a href="#3-strptime">jstrptime</a></li>
+    <li><a href="#3-strftime">jstrftime</a></li>
+    <li><a href="#3-gmstrftime">jgmstrftime</a></li>
+    <li><a href="#3-date">jdate</a></li>
+    <li><a href="#3-gmdate">jgmdate</a></li>
+    <li><a href="#3-getdate">jgetdate</a></li>
+    <li><a href="#3-gettimeofday">jgettimeofday</a></li>
+    <li><a href="#3-mktime">jmktime</a></li>
+    <li><a href="#3-gmmktime">jgmmktime</a></li>
+  </ul>
+</li>
+<li>
+  <a href="#8">آینده و گذشته نرم افزار</a>
+  <ul class="nav">
+    <li><a href="#8-1">اضافات</a></li>
+    <li><a href="#8-2">حذفیات</a></li>
+  </ul>
+</li>
+<li>
+  <a href="#9"> نظر و پیشنهاد و خبرنامه</a>
+  <ul class="nav">
+    <li><a href="#9-1">خبر نامه</a></li>
+    <li><a href="#9-2">نظرات</a></li>
+    <li><a href="#9-3">پیشنهادات</a></li>
+  </ul>
+</li>
+
+            </ul>
+          </div>
+        </div>
+            <!-- main
+  ================================================== -->
+        <div class="col-md-9" role="main">
+  <div class="bs-docs-section">
+    <div class="page-header">
+      <h1 id="1">مقدمه</h1>
+    </div>
+    <p>تقویمی که ما از آن استفاده می‌کنیم، یکی از دقیقترین و مناسبترین تقویم‌های جهان است، اما متاسفانه فقط اندکی از ما آن را به خوبی می‌شناسیم و تاریخچه به وجود آمدن آن را می‌دانیم. برای مثال، برخلاف تصور عموم، تقویمی که امروز از آن استفاده می‌کنیم، قدمت هزار و سیصد و نود ساله ندارد، بلکه در همین دو قرن اخیر تدوین شده است. ابتدا با مفهوم سال شمسی حقیقی آشنا شوید.</p>
+
+    <h3 id="1-1">سال شمسی حقیقی</h3>
+    <p>مدت زمان بین دو عبور متوالی مرکز خورشید از نقطه اعتدال بهاری است و مدت متوسط آن در ساعت 12 زیجی تاریخ صِفر ژانویه 1900 میلادی، 365/24219878 شبانه‌روز یا معادل 365 شبانه‌روز و 5 ساعت و 48 دقیقه و 45/97 ثانیه حساب شده است. مدت متوسط سال شمسی حقیقی، ثابت نیست و سالانه معادل 0/0000000614 شبانه‌روز یا 0/00530 ثانیه از مدت متوسط سال شمسی حقیقی کاسته می‌شود. مدت متوسط سال شمسی حقیقی ثابت نیست و بر اثر تغییرات تعدادی از مشخصه های نجومی، تغییر می‌کند. (صیاد 1373، ص 29)</p>
+
+    <h3 id="1-2">تقویم هجری شمسی بُرجی</h3>
+   <p>اولین بار عبارت « هجری شمسی» در تقویم رسمی سال 4-1303 
+هجری قمری آمد. این تقویم را عبدالغفارخان نجم الدوله ( 
+1259 - 1326 ق) استخراج کرده بود که در بالای صفحات آن 
+برای نخستین بار عبارت سال هجری شمسی 1265 به چشم می آید. 
+البته عبدالغفارخان نجم الدوله در سالهای بعد و در تقویم 
+های آن روزگار که به صورت دفترچه ای منتشر می شد، ستون 
+جدیدی برای روزها و دوازده برج حَمَل، ثور، ... و حوت، به 
+طور مرتب درج می کرد و بدین ترتیب وی برای اولین بار 
+تقویمی را اختراع و ابداع کرد که امروزه به نام «تقویم 
+هجری شمسی بُرجی» معروف شده است. تا قبل از این تاریخ، 
+تقویمی که اساس آن شمسی و مبداء آن هجرت حضرت محمد(ص) از 
+مکّه به مدینه باشد، در ایران رایج نبوده است. ( صیاد 
+1375، ص 111)</p>
+<p>مبدا تقویم هجری شمسی بُرجی، اول بهار سال شمسی است که 
+در آن هجرت حضرت محمد(ص) از مکّه به مدینه اتفاق افتاده 
+است. این مبداء مطابق روز جمعه 19 مارس 622 
+میلادی(یولیانی) است. آغاز یا لحظه تحویل سال، (لحظه عبور 
+مرکز خورشید از نقطة اعتدال بهاری نیمکره شمالی) دقیقاً با 
+محاسبات نجومی تعیین می‌شود. به این جهت، اولین روز سال 
+همیشه بر روز اول بهار منطبق است. این سال از لحاظ استفاده 
+در زندگی روزمره، شامل 365 شبانه‌روز در سال کبیسه است. 
+نام ماههای این تقویم(برجها)، به ترتیب همنام با دوازده 
+صورت فلکی قدیمی منطقه‌البروج است.(جدول 1) تعداد 
+شبانه‌روز هر برج برابر با مدت حرکت مرکز خورشید در همان 
+برج که به علت حرکت ظاهری غیریکنواخت مرکز خورشید روی 
+مدارش از 29 تا 32 شبانه‌روز تغییر می‌کند. در ضمن این 
+امکان وجود داشت که تعداد شبانه‌روز‌‌های هر یک از بروج از 
+سالی به سال دیگر تغییر کند.</p>
+<p>نوروز (اولِ حَمَل) و کبیسه‌های تقویم هجری شمسی برجی 
+از طریق محاسبه لحظه تحویل سال و مقایسه آن با لحظه ظهر 
+حقیقی تعیین می‌شود. سال کبیسه هر چهار و گاهی هر پنج سال 
+یکبار اتفاق می‌افتد. دوره دوم مجلس شورای ملی ایران در 
+ماده 3 قانون محاسبات عمومی، مصوب 21 صفر 1329 مطابق 2 حوت 
+1289، تقویم هجری شمسی بُرجی را به عنوان مقیاس رسمی زمان 
+در محاسبات دولتی پذیرفت(صیاد 1373، ص 29).</p>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>#</th>
+            <th>نام</th>
+            <th>معنی</th>
+          </tr>
+        </thead>
+<tbody>
+<td >1</td>
+<td >حَمَل</td>
+<td >بره</td></tr>
+<tr >
+<td >2</td>
+<td >ثور</td>
+<td >گاو</td></tr>
+<tr >
+<td >3</td>
+<td >جوزا</td>
+<td >دوپیکر</td></tr>
+<tr >
+<td>4</td>
+<td>سَرَطان</td>
+<td>خرچنگ</td></tr>
+<tr >
+<td>5</td>
+<td>اسد</td>
+<td>شیر</td></tr>
+<tr >
+<td>6</td>
+<td>سنبله</td>
+<td>خوشه</td></tr>
+<tr >
+<td>7</td>
+<td>میزان</td>
+<td>ترازو</td></tr>
+<tr >
+<td>8</td>
+<td>عَقرب</td>
+<td>کژدم</td></tr>
+<tr >
+<td>9</td>
+<td>قوس</td>
+<td>کمان، کماندار</td></tr>
+<tr >
+<td>10</td>
+<td>جَدی</td>
+<td>بزغاله</td></tr>
+<tr >
+<td>11</td>
+<td>دَلو</td>
+<td>آب‌دهنده، آبکش</td></tr>
+<tr >
+<td>12</td>
+<td>حوت</td>
+<td>دوماهی</td></tr></tbody></table>
+<center>جدول 1</center>
+
+<h3 id="1-3">تقویم هجری شمسی</h3>
+<p>تقویم هجری شمسی که هم اکنون تقویم رسمی کشور است،ازهر 
+لحاظ به جز در نام و تعداد شبانه روزهای ماهها همانند 
+تقویم هجری شمسی بُرجی است. نام ماههای تقویم هجری شمسی 
+ریشه اوستایی دارند: «دی» یکی از القاب اهورامزدا و نام 11 
+ماه بقیه، اسامی فرشتگان و یاوران اهورامزدا است(جدول 
+2).</p>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>#</th>
+            <th>نام</th>
+            <th>معنی</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>فروردین</td>
+<td>نیروی پیش‌برنده</td></tr>
+<tr>
+<td>2</td>
+<td>اردیبهشت</td>
+<td>راستی و پاکی</td></tr>
+<tr>
+<td>3</td>
+<td>خرداد</td>
+<td>کمال و رسایی</td></tr>
+<tr>
+<td>4</td>
+<td>تیر</td>
+<td>باران</td></tr>
+<tr>
+<td>5</td>
+<td>مرداد</td>
+<td>جاودانگی و بی مرگی</td></tr>
+<tr>
+<td>6</td>
+<td>شهریور</td>
+<td>کشور برگزیده</td></tr>
+<tr>
+<td>7</td>
+<td>مهر</td>
+<td>عهد و پیمان</td></tr>
+<tr>
+<td>8</td>
+<td>آبان</td>
+<td>آبها</td></tr>
+<tr>
+<td>9</td>
+<td>آذر</td>
+<td>آتش</td></tr>
+<tr>
+<td>10</td>
+<td>دی</td>
+<td>آفریدگار، دادار</td></tr>
+<tr>
+<td>11</td>
+<td>بهمن</td>
+<td>اندیشه نیک</td></tr>
+<tr>
+<td>12</td>
+<td>اسفند</td>
+<td>فروتنی و 
+بردباری</td></tr></tbody></table>
+<center>جدول 2</center>
+<p>ماههای فروردین تا شهریور 31 شبانه روز ، ماههای مهر تا 
+بهمن 30 شبانه روز و ماه اسفند در سالهای عادی 29 و در 
+سالهای کبیسه 30 شبانه روز است. نوروز(اول فروردین) و 
+کبیسه‌های تقویم هجری شمسی از طریق قاعده نوروز تحویلی- 
+محاسبه لحظه تحویل سال و مقایسه آن با لحظه ظهر حقیقی را 
+برای نصف النهار رسمی ایران- تعیین می‌شود. طول جغرافیایی 
+نصف النهار رسمی ایران 5/52 درجه شرقی است. در اینجا یکی 
+از دو حالت زیر ممکن است اتفاق بیفتد: 
+</p><blockquote>
+<li><font color="brown">الف- </font>اگر لحظه تحویل سال، 
+بین بعد از ظهر سیصد و شصت و پنجمین و قبل از ظهر سیصد و 
+شصت و ششمین روز سال واقع شود، سیصد و شصت و ششمین روز 
+سال را نوروز، و سال تمام شده را عادی به حساب می‌آورند 
+</li><li><font color="brown">ب- </font>اگر لحظه تحویل سال، در 
+بعد از ظهر سیصد و شصت و ششمین روز سال واقع شود، سیصد و 
+شصت و هفتمین روز سال را نوروز، و سال تمام شده را کبیسه 
+به حساب می‌آورند. (صیاد 1373، ص 30) </li></blockquote>
+<p></p>
+<p>بررسیهای انجام شده نشان می‌دهد که کبیسه‌های تقویم 
+هجری شمسی تثبیت شده نیستند و به صورت هر چهار و گاهی هر 
+پنج سال یکبار اتفاق می‌افتند(برای اطلاع از نظرات مختلف 
+درباره آرایه کبیسه های تقویم هجری شمسی رجوع کنید به 
+قاسملو ص. 93- 143).</p>
+<p>در دوره پنجم مجلس شورای ملی ایران بر اساس قانونی(مصوب 
+11 فروردین 1304 هجری شمسی) ، بروج به ماههای فارسی تغییر 
+یافتند و از نوروز 1304 ، تقویم هجری شمسی به عنوان تقویم 
+رسمی کشور، جایگزین تقویم هجری شمسی بُرجی شد(عبدالهی، ص 
+331).</p>
+<h3 id="1-4">برتریهای تقویم هجری شمسی</h3>
+<p>تقویم هجری شمسی از لحاظ نجومی و طبیعی،از بهترین و 
+دقیقترین تقویم‌های جهان است. دلایل برتری این تقویم را 
+می‌توانیم به این ترتیب بیان کنیم: 
+</p><blockquote>
+<li><font color="brown">الف- </font>مدت سال شمسی، نوروز 
+و کبیسه‌های تقویم هجری شمسی، دقیقاً بر مبنای محاسبات 
+نجومی تعیین می‌شود. تقویم هجری شمسی، تنها تقویم متداول 
+در جهان است که علاوه بر کبیسه‌های چهارساله، کبیسه پنج 
+ساله نیز دارد. وجود کبیسه‌های پنج ساله، باعث انطباق 
+دایمی و دقیقتر تقویم هجری شمسی با فصول طبیعی می‌شود. 
+</li><li><font color="brown">ب- </font>تعداد روزهای ماههای 
+تقویم هجری شمسی مبنای نجومی و طبیعی دارد. به عبارت 
+دقیقتر، تعداد روزهای ماهها با مدت حرکت ظاهری 
+غیربکنواخت مرکز خورشید روز دایره البروج و عبور از 
+دوازده صورت فلکی منطقه البروج، هماهنگی کامل دارد. مرکز 
+خورشید، نیمه اول مدار ظاهری خود (شامل فصول بهار و 
+تابستان) را در مدت 186 شبانه‌روز و نیمه دوم مدار ظاهری 
+خود (شامل فصول پاییز و زمستان) را در سالهای عادی و 
+کبیسه، به ترتیب در 179 و 180 شبانه‌روز طی می‌کند. 
+</li><li><font color="brown">ج- </font>آغاز سال تقویم هجری 
+شمسی، با سالگرد تولد بهار و آغاز شکوفایی دوباره طبیعت 
+شروع می‌شود. در سیر تاریخچه تحول تقویم در جهان، هرگز 
+تقویمی که اغاز سال آن همواره با آغاز بهار شروع شود، در 
+هیچ مدرک و سند و یا ماخذ نجومی، تاریخی، دینی و ... ذکر 
+نشده است. </li></blockquote>
+<p id='1-5'><font color="brown">منابع:</font> 
+</p><blockquote>
+<li>عبدالهی،رضا. تاریخِ تاریخ در ایران، تهران، 1366 
+</li><li>صیاد، محمدرضا.«پیدایش و سیر تحول تقویم هجری شمسی»، 
+میراث جاویدان، ویژه تاریخ علم در اسلام و ایران، سال 4، 
+شماره 3 و 4 ،1375، ص 109 – 118. 
+</li><li>صیاد، محمدرضا. «تقویم هجری شمسی»، نجوم، سال 3 ، 
+شمارة 11، مهر 1373،ص 29-31. 
+</li><li>قاسملو، فرید.«مقایسه روشها و معادلات مختلف برای 
+اعمال کبیسه‌های گاهشماری هجری خورشیدی در منابع مختلف»، 
+مجله تاریخ علم، شماره پنجم، 1385، ص 93 -143. 
+</li>
+<li dir='ltr'><a href='http://calendar.ut.ac.ir'>http://calendar.ut.ac.ir</a></li></blockquote>
+
+  </div>
+
+
+
+
+
+
+  <!-- List of Functions
+  ================================================== -->
+  <div class="bs-docs-section">
+    <div class="page-header">
+      <h1 id="2">اطلاعات نرم افزار</h1>
+    </div>
+	<h3 id='listofconst'>ثابت ها</h3>
+	<h4>ثابت های تعریف شده به همراه معادل آن در php.</h4>
+<table dir='ltr' class="table table-striped table-bordered table-responsive ">
+<thead>
+          <tr>
+            <th dir='rtl'>(برگردان هجری شمسی)</th>
+            <th dir='rtl'>php (برگردان میلادی)</th>
+            <th>توضیحات</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>JDateTime::ATOM<br>JDATE_ATOM</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::ATOM<br>DATE_ATOM</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::COOKIE<br>JDATE_COOKIE</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::COOKIE<br>DATE_COOKIE</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::ISO8601<br>JDATE_ISO8601</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::ISO8601<br>DATE_ISO8601</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::RFC822<br>JDATE_RFC822</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::RFC822<br>DATE_RFC822</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::RFC850<br>JDATE_RFC850</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::RFC850<br>DATE_RFC850</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::RFC1036<br>JDATE_RFC1036</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::RFC1036<br>DATE_RFC1036</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::RFC1123<br>JDATE_RFC1123</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::RFC1123<br>DATE_RFC1123</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::RFC2822<br>JDATE_RFC2822</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::RFC2822<br>DATE_RFC2822</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::RFC3339<br>JDATE_RFC3339</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::RFC3339<br>DATE_RFC3339</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::RSS<br>JDATE_RSS</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::RSS<br>DATE_RSS</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::W3C<br>JDATE_W3C</td>
+<td><a href='http://php.net/class.datetime#datetime.constants.types'>DateTime::W3C<br>DATE_W3C</a></td>
+<td dir='rtl'></td>
+</tr>
+
+<tr>
+<td>CAL_JALALI</td>
+<td>CAL_GREGORIAN</td>
+<td dir='rtl'>در توابع<br>
+jcal_days_in_month,
+jcal_from_jd,
+jcal_info,
+jcal_to_jd</td>
+</tr>
+<tr>
+<td>CAL_MONTH_JALALI_SHORT</td>
+<td>CAL_MONTH_GREGORIAN_SHORT</td>
+<td dir='rtl'>در توابع<br>
+jcal_days_in_month,
+jcal_from_jd,
+jcal_info,
+jcal_to_jd</td>
+</tr>
+<tr>
+<td>CAL_MONTH_JALALI_LONG</td>
+<td>CAL_MONTH_GREGORIAN_LONG</td>
+<td dir='rtl'>در توابع<br>
+jcal_days_in_month,
+jcal_from_jd,
+jcal_info,
+jcal_to_jd</td>
+</tr>
+<!-- <tr>
+<td>CAL_EASTER_ALWAYS_JALALI</td>
+<td>CAL_EASTER_ALWAYS_GREGORIAN</td>
+<td dir='rtl'>بزودی</td>
+</tr> -->
+<tr>
+<td>JDATE_Diff_Timeserver</td>
+<td></td>
+<td dir='rtl'>تنظیم مدت اختلاف زمان سرور شما با واقعیت برحسب ثانیه (s)</td>
+</tr>
+<tr>
+<td>JDATE_LANG_NUM</td>
+<td></td>
+<td dir='rtl'>نمایش اعداد نرم افزار برحسب فارسی | انگلیسی</td>
+</tr>
+<tr>
+<td>JDATE_LANG_WORD</td>
+<td></td>
+<td dir='rtl'>نمایش کلمات نرم افزار برحسب فارسی | انگلیسی</td>
+</tr>
+
+</tbody></table>
+	<h4>برای فارسی و انگلیسی بهینه شدند.</h4>
+<center>جدول ثابت های نرم افزار</center>
+
+
+
+
+<h3 id="listoffunction">توابع</h3>
+<h4>برگردان تمام توابع, هجری شمسی خواهد بود.</h4>
+<table dir='ltr' class="table table-striped table-bordered table-responsive ">
+<thead>
+          <tr>
+            <th dir='rtl'>(برگردان هجری شمسی)</th>
+            <th dir='rtl'>php (برگردان میلادی)</th>
+            <th>توضیحات</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>jcheckdate</td>
+<td><a href='http://php.net/checkdate'>checkdate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_add</td>
+<td><a href='http://php.net/date_add'>date_add</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_create_from_format</td>
+<td><a href='http://php.net/date_create_from_format'>date_create_from_format</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_create</td>
+<td><a href='http://php.net/date_create'>date_create</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_date_set</td>
+<td><a href='http://php.net/date_date_set'>date_date_set</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_diff</td>
+<td><a href='http://php.net/date_diff'>date_diff</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_format</td>
+<td><a href='http://php.net/date_format'>date_format</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_modify</td>
+<td><a href='http://php.net/date_modify'>date_modify</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_offset_get</td>
+<td><a href='http://php.net/date_offset_get'>date_offset_get</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_parse_from_format</td>
+<td><a href='http://php.net/date_parse_from_format'>date_parse_from_format</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_parse</td>
+<td><a href='http://php.net/date_parse'>date_parse</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_sub</td>
+<td><a href='http://php.net/date_sub'>date_sub</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_time_set</td>
+<td><a href='http://php.net/date_time_set'>date_time_set</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_timestamp_get</td>
+<td><a href='http://php.net/date_timestamp_get'>date_timestamp_get</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_timestamp_set</td>
+<td><a href='http://php.net/date_timestamp_set'>date_timestamp_set</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_timezone_get</td>
+<td><a href='http://php.net/date_timezone_get'>date_timezone_get</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate_timezone_set</td>
+<td><a href='http://php.net/date_timezone_set'>date_timezone_set</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdate</td>
+<td><a href='http://php.net/date'>date</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jgetdate</td>
+<td><a href='http://php.net/getdate'>getdate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jgettimeofday</td>
+<td><a href='http://php.net/gettimeofday'>gettimeofday</a></td>
+<td dir='rtl'>یک پارامتر اضافه شده است.</td>
+</tr>
+<tr>
+<td>jgmdate</td>
+<td><a href='http://php.net/gmdate'>gmdate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jgmmktime</td>
+<td><a href='http://php.net/gmmktime'>gmmktime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jgmstrftime</td>
+<td><a href='http://php.net/gmstrftime'>gmstrftime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jidate</td>
+<td><a href='http://php.net/idate'>idate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jlocaltime</td>
+<td><a href='http://php.net/localtime'>localtime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jmktime</td>
+<td><a href='http://php.net/mktime'>mktime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jstrftime</td>
+<td><a href='http://php.net/strftime'>strftime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jstrptime</td>
+<td><a href='http://php.net/strptime'>strptime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jstrtotime</td>
+<td><a href='http://php.net/strtotime'>strtotime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td><a href='#3-fdate'>jfdate</a></td>
+<td></td>
+<td dir='rtl'>در این تابع محاسبه قرن,درصد گذشته یا باقی مانده از سال,... قرار دارد.</td>
+</tr>
+<tr>
+<td><a href='#3-checktime'>jchecktime</a></td>
+<td></td>
+<td dir='rtl'>تابع اعتبار سنجی زمان</td>
+</tr>
+<tr>
+<td><a href='#3-nums'>jnums</a></td>
+<td></td>
+<td dir='rtl'>تبدیل اعداد (به فارسی یا انگلیسی یا ...)</td>
+</tr>
+
+<tr>
+<td>jcal_days_in_month</td>
+<td><a href='http://php.net/cal_days_in_month'>cal_days_in_month</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jcal_from_jd</td>
+<td><a href='http://php.net/cal_from_jd'>cal_from_jd</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jcal_info</td>
+<td><a href='http://php.net/cal_info'>cal_info</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jcal_to_jd</td>
+<td><a href='http://php.net/cal_to_jd'>cal_to_jd</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jjdmonthname</td>
+<td><a href='http://php.net/jdmonthname'>jdmonthname</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jjddayofweek</td>
+<td><a href='http://php.net/jddayofweek'>jddayofweek</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>jdtojalali</td>
+<td><a href='http://php.net/jdtogregorian'>jdtogregorian</a></td>
+<td dir='rtl'>تبدیل جولین به هجری شمسی</td>
+</tr>
+<tr>
+<td>jalalitojd</td>
+<td><a href='http://php.net/gregoriantojd'>gregoriantojd</a></td>
+<td dir='rtl'>تبدیل هجری شمسی به جولین</td>
+</tr>
+
+</tbody></table>
+<h4>برگردان تمام توابع, هجری شمسی خواهد بود.</h4>
+<center>جدول توابع نرم افزار</center>
+
+	
+	
+	
+	
+ 
+ 
+ 
+ 
+ <h3 id="listofclass">کلاس ها</h3>
+ <h4>برگردان تمام متدها, هجری شمسی خواهد بود.</h4>
+<table dir='ltr' class="table table-striped table-bordered table-responsive ">
+<thead>
+          <tr>
+            <th dir='rtl'>(برگردان هجری شمسی)</th>
+            <th dir='rtl'>php (برگردان میلادی)</th>
+            <th>توضیحات</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>JDateTime</td>
+<td><a href='http://php.net/class.datetime'>DateTime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::__construct</td>
+<td><a href='http://php.net/DateTime.construct'>DateTime::__construct</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::add</td>
+<td><a href='http://php.net/DateTime.add'>DateTime::add</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::createFromFormat</td>
+<td><a href='http://php.net/DateTime.createFromFormat'>DateTime::createFromFormat</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::diff</td>
+<td><a href='http://php.net/DateTime.diff'>DateTime::diff</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::format</td>
+<td><a href='http://php.net/DateTime.format'>DateTime::format</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::getOffset</td>
+<td><a href='http://php.net/DateTime.getOffset'>DateTime::getOffset</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::getTimestamp</td>
+<td><a href='http://php.net/DateTime.getTimestamp'>DateTime::getTimestamp</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::getTimezone</td>
+<td><a href='http://php.net/DateTime.getTimezone'>DateTime::getTimezone</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::modify</td>
+<td><a href='http://php.net/DateTime.modify'>DateTime::modify</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::setTime</td>
+<td><a href='http://php.net/DateTime.setTime'>DateTime::setTime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::setDate</td>
+<td><a href='http://php.net/DateTime.setDate'>DateTime::setDate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::setTimestamp</td>
+<td><a href='http://php.net/DateTime.setTimestamp'>DateTime::setTimestamp</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::setTimezone</td>
+<td><a href='http://php.net/DateTime.setTimezone'>DateTime::setTimezone</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::sub</td>
+<td><a href='http://php.net/DateTime.sub'>DateTime::sub</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::__set_state</td>
+<td><a href='http://php.net/DateTime.set_state'>DateTime::__set_state</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>JDateTime::__wakeup</td>
+<td><a href='http://php.net/DateTime.wakeup'>DateTime::__wakeup</a></td>
+<td dir='rtl'></td>
+</tr>
+
+
+<tr>
+<td>DATE</td>
+<td><a href='http://php.net/'></a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::__construct</td>
+<td><a href='http://php.net/'></a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::strtotime</td>
+<td><a href='http://php.net/strtotime'>strtotime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::idate</td>
+<td><a href='http://php.net/idate'>idate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::mktime</td>
+<td><a href='http://php.net/mktime'>mktime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::gmmktime</td>
+<td><a href='http://php.net/gmmktime'>gmmktime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::getdate</td>
+<td><a href='http://php.net/getdate'>getdate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::gettimeofday</td>
+<td><a href='http://php.net/gettimeofday'>gettimeofday</a></td>
+<td dir='rtl'>یک پارامتر اضافه شده است.</td>
+</tr>
+<tr>
+<td>DATE::localtime</td>
+<td><a href='http://php.net/localtime'>localtime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::checkdate</td>
+<td><a href='http://php.net/checkdate'>checkdate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::strftime</td>
+<td><a href='http://php.net/strftime'>strftime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::gmstrftime</td>
+<td><a href='http://php.net/gmstrftime'>gmstrftime</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::date</td>
+<td><a href='http://php.net/date'>date</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td>DATE::gmdate</td>
+<td><a href='http://php.net/gmdate'>gmdate</a></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td><a href='#3-fdate'>DATE::fdate</a></td>
+<td></td>
+<td dir='rtl'></td>
+</tr>
+<tr>
+<td><a href='#3-checktime'>DATE::checktime</a></td>
+<td></td>
+<td dir='rtl'></td>
+</tr>
+
+</tbody></table>
+ <h4>برگردان تمام متدها, هجری شمسی خواهد بود.</h4>
+<center>جدول کلاس های نرم افزار</center>
+
+
+
+
+
+
+ 
+    </div>
+
+ <!-- Functions
+  ================================================== -->
+  <div class="bs-docs-section">
+    <div class="page-header">
+      <h1 id="3"></h1>
+    </div>
+
+    <h2 id="3-fdate">jfdate</h2>
+    <p>یکسری کارکتر اضافه که عملکرد تابع مانند تابع date است.</p>
+	<pre><code class="php">
+	string jfdate ( string $format [, int $timestamp = time() ] )
+	
+	string DATE::fdate ( string $format [, int $timestamp = time() ] )
+	</code></pre>
+	
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>کارکتر/format</th>
+            <th>توضیحات</th>
+            <th>نمونه</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>c</td>
+<td>شماره ی قرن هجری شمسی</td>
+<td>1395 -> قرن 14</td></tr>
+<tr>
+<td>e</td>
+<td>شماره ی دهه هجری شمسی</td>
+<td>1395 -> دهمین دهه | دهه 10</td></tr>
+<tr>
+<td>E</td>
+<td>شماره ی دهه هجری شمسی</td>
+<td>1395 -> دهه 90</td></tr>
+<tr>
+<td>s</td>
+<td>شماره ی فصل</td>
+<td>1=بهار</td></tr>
+<tr>
+<td>S</td>
+<td>نام فصل از سال</td>
+<td>بهار=1</td></tr>
+<tr>
+<td>A</td>
+<td>نام باستانی برج ها</td>
+<td>حمل | حوت</td></tr>
+<tr>
+<td>B</td>
+<td>نام حیوانی سال ها</td>
+<td>موش | خوک</td></tr>
+<tr>
+<td>z</td>
+<td>تعداد روز (کامل) گذشته از سال</td>
+<td>6-31 -> 186</td></tr>
+<tr>
+<td>Z</td>
+<td>در صد گذشته از سال</td>
+<td>6-31 -> 50.9%</td></tr>
+<tr>
+<td>r</td>
+<td>تعداد روز (کامل) باقی مانده از سال</td>
+<td>1-1 -> 364 و با کبیسه 365</td></tr>
+<tr>
+<td>R</td>
+<td>در صد باقیمانده از سال</td>
+<td>1-1 -> 99.7%</td></tr>
+<tr>
+<td>l</td>
+<td>سال کبیسه و غیر کبیسه به عدد</td>
+<td>1=کبیسه | 0=غیر کبیسه</td></tr>
+<tr>
+<td>L</td>
+<td>سال کبیسه و غیر کبیسه به حروف</td>
+<td>کبیسه=1 | غیر کبیسه=0</td></tr>
+<tr>
+<td>y</td>
+<td>سال به عدد (4 رقمی)</td>
+<td>1395	|	1400</td></tr>
+<tr>
+<td>Y</td>
+<td>سال به حروف (کامل)</td>
+<td>یک هزار و سیصد و نود و سه</td></tr>
+<tr>
+<td>m</td>
+<td>شماره ی ماه از سال (۱|۲ رقمی)</td>
+<td>01 | 12</td></tr>
+<tr>
+<td>M</td>
+<td>ماه به حروف (کامل)</td>
+<td>هفت=7</td></tr>
+<tr>
+<td>d</td>
+<td>شماره ی روز از ماه (۱|۲ رقمی)</td>
+<td>01 | 31</td></tr>
+<tr>
+<td>D</td>
+<td>روزبه حروف (کامل)</td>
+<td>سی و یک=31</td></tr>
+<tr>
+<td>n</td>
+<td>تاریخ و زمان عید نوروز سال بعد</td>
+<td></td></tr>
+<tr>
+<td>t</td>
+<td>تعیین طولانی ترین شب سال (یلدا) و طولانی ترین روز (تموز)</td>
+<td></td></tr>
+<tr>
+<td>U</td>
+<td>timestamp (Unix) برچسب زمانی</td>
+<td>۱۲۴۳۹۵۵۳۴۶</td></tr>
+<tr>
+<td>//</td>
+<td></td></tr>
+
+</tbody></table>
+<center>جدول کارکتر ها</center>
+
+<h4>مثال ها</h4>
+	<pre><code class="php">
+	echo jfdate ( 'قرن c', jstrtotime('1395/01/01'));
+	
+	$fdate =  new DATE();
+	echo $fdate->fdate (  'قرن c', jstrtotime('1395/01/01') );
+	</code></pre>
+
+<table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td>قرن 14</td></tr>
+</tbody></table>
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-checkdate">jcheckdate</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jcheckdate — اعتبارسنجی تاریخ هجری شمسی</p>
+
+<h4>توضیحات</h4><hr>
+	<pre><code class="php">
+	bool jcheckdate ( int $year , int $month , int $day );
+	</code></pre>
+	
+	<p>
+	بررسی اعتبار تاریخی که توسط آرگومان های تابع وارد میشود.در صورتی که پارامتر ها به درستی وارد شوند،یک تاریخ معتبر خواهد بود.
+	<p>
+	<h4>پارامترها</h4><hr>
+		
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>پارامتر</th>
+            <th>توضیحات</th>
+            <th>مثال</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>year</td>
+<td>سال بین بازه 1 تا 3،500،000 </td>
+<td>1 | 1397</td></tr>
+<tr>
+<td>month</td>
+<td>ماه بین بازه 1 تا 12</td>
+<td>1 | 12</td></tr>
+<tr>
+<td>day</td>
+<td>تعداد روزهایی که در یک ماه قرار میگیرد.(ماه اسفند با سال کبیسه 30 روز)</td>
+<td>1 | 31</td></tr>
+</tbody></table>
+
+<h4>مقدار برگردان</h4><hr>
+<p>در صورتی که تاریخ وارد شده معتبر باشد مقدار TRUE در غیر این صورت مقدار FALSE خواهد بود.</p>
+
+<h4>مثال</h4><hr>
+	<pre><code class="php">
+
+	//Laep Year
+	echo jcheckdate ( 1395 ,12 ,30 );//	true
+		
+	//No Laep Year
+	echo jcheckdate ( 1396 ,12 ,30 ); //	false
+	
+	</code></pre>
+
+<!-- <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>true<br>false</td></tr>
+</tbody></table> -->
+
+
+
+<hr>
+<br>
+
+<h2 id="3-checktime">jchecktime</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jchecktime — اعتبارسنجی زمان</p>
+
+<h4>توضیحات</h4><hr>
+	<pre><code class="php">
+	bool jchecktime ( int $hour ,int $minute ,int second )
+	</code></pre>
+	
+	<p>بررسی زمانی که توسط آرگومان های تابع وارد میشود.در صورتی که پارامتر های به درستی وارد شوند ،یک زمان معتبر خواهد بود.</p>
+<h4>پارامترها</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>پارامتر</th>
+            <th>توضیحات</th>
+            <th>مثال</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>hour</td>
+<td>ساعت بین بازه 0 تا 23 قرار دارد.</td>
+<td>00 | 23</td></tr>
+<tr>
+<td>minute</td>
+<td>دقیقه بین بازه 0 تا 59 قرار دارد.</td>
+<td>00 | 59</td></tr>
+<tr>
+<td>second</td>
+<td>ثانیه بین بازه 0 تا 59 قرار دارد.</td>
+<td>00 | 59</td></tr>
+</tbody></table>
+
+<h4>مقدار برگردان</h4><hr>
+<p>در صورتی که زمان وارد شده معتبر باشد TRUE ،در غیر این صورت FALSE خواهد بود.</p>
+
+<h4>مثال</h4><hr>
+	<pre><code class="php">
+	echo jchecktime ( 23 ,59 ,59 );//	true
+	
+	echo jchecktime ( 24 ,60 ,60 );//	false
+	</code></pre>
+
+<!-- <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>true<br>false</td></tr>
+</tbody></table> -->
+
+
+
+<hr>
+<br>
+
+<h2 id="3-time">jtime </h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jtime — برگردان یونیکس فعلی</p>
+
+<h4>توضیحات</h4><hr>
+	<pre><code class="php">
+	int jtime ( int $timestamp = time() , bool add_diff = false )
+	</code></pre>
+	
+	<p>برگردان مقدار زمان(برحسب ثانیه) گذشته از تاریخ 11 دی 1348 00:00:00 GMT.
+	<br>جهت تنظیم اختلاف زمان با سرور از ثابت DATE_TIME_DIFF استفاده شود.</p>
+<h4>پارامترها</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>پارامتر</th>
+            <th>توضیحات</th>
+            <th>مثال</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>timestamp</td>
+<td>زمان برحسب ثانیه.</td>
+<td>time()</td></tr>
+<tr>
+<td>add_diff</td>
+<td>در صورت TRUE بودن اختلاف زمان با سرور را به زمان وارد شده اضافه میکند.</td>
+<td>00 | 59</td></tr>
+</tbody></table>
+ 
+<h4>مقدار برگشتی</h4><hr>
+<p>به صورت پیش فرض زمان به اضافه زمان اختلاف با سرور را برمیگرداند.</p>
+ 
+<h4>مثال</h4><hr>
+	<pre><code class="php">
+	$nextWeek = jtime() + (7 * 24 * 60 * 60);
+					   // 7 days; 24 hours; 60 mins; 60 secs
+	echo 'Now:       '. jdate('Y-m-d') ."\n";
+	echo 'Next Week: '. jdate('Y-m-d', $nextWeek) ."\n";
+	// or using strtotime():
+	echo 'Next Week: '. jdate('Y-m-d', strtotime('+1 week')) ."\n";
+	</code></pre>
+<p>مثال بالا چیزی شبیه به نمونه زیر است:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'><pre>
+Now:       1395-12-01
+Next Week: 1395-12-08
+Next Week: 1395-12-15
+</pre></td></tr>
+</tbody></table> 
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-strtotime">jstrtotime</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jstrtotime — تاریخ و زمان وارد شده را تجزیه و تحلیل کرده و تبدیل به یونیکس میکند</p>
+
+<h4>توضیحات</h4><hr>
+	<pre><code class="php">
+	int jstrtotime ( string $time [, int $now = time() ] )
+	</code></pre>
+	
+	<p>در حال حاضر یک رشته تاریخ و زمان هجری شمسی را دریافت میکند و ان را برحسب یونیکس تبدیل میکند که از زمان 1348/10/11 00:00:00 شروع میشود.
+</p>
+<p>
+Each parameter of this function uses the default time zone unless a time zone is specified in that parameter. Be careful not to use different time zones in each parameter unless that is intended. See date_default_timezone_get() on the various ways to define the default time zone.</p>
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>پارامتر</th>
+            <th>توضیحات</th>
+            <th>مثال</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>time</td>
+<td>رشته تاریخ و زمان معتبر که در رشته تاریخ و زمان توضیح داده شده است..</td>
+<td></td></tr>
+<tr>
+<td>now</td>
+<td>برچسب زمانی که برای محاسبه پایه تاریخ نسبی وارد میشود</td>
+<td></td></tr>
+</tbody></table>
+
+<h4>مقدار برگردان</h4><hr>
+<p>در صورت موفقیت یک برچسب زمانی برمیگرداند و در غیر این صورت FALSE , در PHP 5.1.0 و به قبل برای شمست ها -1 را برمیگرداند</p>
+
+<h4>مثال</h4><hr>
+	<pre><code class="php">
+echo strtotime("now"), "\n";
+echo strtotime("10 September 2000"), "\n";
+echo strtotime("+1 day"), "\n";
+echo strtotime("+1 week"), "\n";
+echo strtotime("+1 week 2 days 4 hours 2 seconds"), "\n";
+echo strtotime("next Thursday"), "\n";
+echo strtotime("last Monday"), "\n";
+	</code></pre>
+<h4>Notes</h4><hr>
+<p>Note:<br>
+If the number of the year is specified in a two digit format, the values between 00-69 are mapped to 2000-2069 and 70-99 to 1970-1999. See the notes below for possible differences on 32bit systems (possible dates might end on 2038-01-19 03:14:07).
+</p>
+<p>Note:<br>
+The valid range of a timestamp is typically from Fri, 13 Dec 1901 20:45:54 UTC to Tue, 19 Jan 2038 03:14:07 UTC. (These are the dates that correspond to the minimum and maximum values for a 32-bit signed integer.)
+Prior to PHP 5.1.0, not all platforms support negative timestamps, therefore your date range may be limited to no earlier than the Unix epoch. This means that e.g. dates prior to Jan 1, 1970 will not work on Windows, some Linux distributions, and a few other operating systems.
+For 64-bit versions of PHP, the valid range of a timestamp is effectively infinite, as 64 bits can represent approximately 293 billion years in either direction.
+</p>
+<p>Note:<br>
+Dates in the m/d/y or d-m-y formats are disambiguated by looking at the separator between the various components: if the separator is a slash (/), then the American m/d/y is assumed; whereas if the separator is a dash (-) or a dot (.), then the European d-m-y format is assumed. If, however, the year is given in a two digit format and the separator is a dash (-, the date string is parsed as y-m-d.
+To avoid potential ambiguity, it's best to use ISO 8601 (YYYY-MM-DD) dates or DateTime::createFromFormat() when possible.
+</p>
+<p>Note:<br>
+Using this function for mathematical operations is not advisable. It is better to use DateTime::add() and DateTime::sub() in PHP 5.3 and later, or DateTime::modify() in PHP 5.2.</p>
+
+<!-- <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>true<br>false</td></tr>
+</tbody></table> -->
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-strptime">jstrptime</h2><hr>
+    <p>(PHP 5 >= 5.1.0, PHP 7)<br>
+jstrptime — Parse a time/date generated with jstrftime()</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	array jstrptime ( string $date , string $format )
+	</code></pre>
+	
+	<p>strptime() returns an array with the date parsed, or FALSE on error.
+</p><p>
+Month and weekday names and other language dependent strings respect the current locale set with setlocale() (LC_TIME).</p>
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>date</td>
+<td>string</td>
+<td>The string to parse (e.g. returned from strftime()).</td>
+<td></td></tr>
+<tr>
+<td>format</td>
+<td>string</td>
+<td>The format used in date (e.g. the same as used in strftime()). Note that some of the format options available to strftime() may not have any effect within strptime(); the exact subset that are supported will vary based on the operating system and C library in use.
+
+For more information about the format options, read the strftime() page.</td>
+<td></td></tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>Returns an array or FALSE on failure.</p>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Array Key</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>tm_sec</td>
+<td>Seconds after the minute (0-61)</td>
+<td></td></tr>
+<tr>
+<td>tm_min</td>
+<td>Minutes after the hour (0-59)</td>
+<td></td></tr>
+<tr>
+<td>tm_hour</td>
+<td>Hour since midnight (0-23)</td>
+<td></td></tr>
+<tr>
+<td>tm_mday</td>
+<td>Day of the month (1-31)</td>
+<td></td></tr>
+<tr>
+<td>tm_mon</td>
+<td>Months since Farvardin (0-11)</td>
+<td></td></tr>
+<tr>
+<td>tm_year</td>
+<td>Years since 1300</td>
+<td></td></tr>
+<tr>
+<td>tm_wday</td>
+<td>Days since Satarday (0-6)</td>
+<td></td></tr>
+<tr>
+<td>tm_yday</td>
+<td>Days since Farvardin 1 (0-365)</td>
+<td></td></tr>
+<tr>
+<td>unparsed</td>
+<td>the date part which was not recognized using the specified format</td>
+<td></td></tr>
+
+</tbody></table>
+
+<h4>Examples</h4><hr>
+	<pre><code class="php">
+
+$format = '%d/%m/%Y %H:%M:%S';
+$strf = strftime($format);
+
+echo "$strf\n";
+
+print_r(strptime($strf, $format));
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>1396/10/11 15:54:19
+<pre>
+Array
+(
+    [tm_sec] => 19
+    [tm_min] => 54
+    [tm_hour] => 15
+    [tm_mday] => 11
+    [tm_mon] => 9
+    [tm_year] => 96
+    [tm_wday] => 0
+    [tm_yday] => 276
+    [unparsed] =>
+)
+</pre></td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-strftime">jstrftime</h2><hr>
+    <p>(PHP 5 >= 5.1.0, PHP 7)<br>
+jstrftime — Format a local time/date according to locale settings</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	string jstrftime ( string $format [, int $timestamp = time() ] )
+	</code></pre>
+	
+	<p>Format the time and/or date according to locale settings. Month and weekday names and other language-dependent strings respect the current locale set with setlocale().
+</p><p>
+Not all conversion specifiers may be supported by your C library, in which case they will not be supported by PHP's strftime(). Additionally, not all platforms support negative timestamps, so your date range may be limited to no earlier than the Unix epoch. This means that %e, %T, %R and, %D (and possibly others) - as well as dates prior to Jan 1, 1970 - will not work on Windows, some Linux distributions, and a few other operating systems. For Windows systems, a complete overview of supported conversion specifiers can be found at » MSDN.</p>
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>format</td>
+<td>The string to parse (e.g. returned from strftime()).
+
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>format</th>
+            <th>Description</th>
+            <th>Example returned values</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>	Day</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>%a</td>
+<td>An abbreviated textual representation of the day</td>
+<td>Sun through Sat</td></tr>
+<tr>
+<td>%A</td>
+<td>A full textual representation of the day</td>
+<td>Sunday through Saturday</td></tr>
+<tr>
+<td>%d</td>
+<td>Two-digit day of the month (with leading zeros)</td>
+<td>01 to 31</td></tr>
+<tr>
+<td>%e</td>
+<td>Day of the month, with a space preceding single digits. Not implemented as described on Windows. See below for more information.</td>
+<td>1 to 31</td></tr>
+<tr>
+<td>%j</td>
+<td>Day of the year, 3 digits with leading zeros</td>
+<td>001 to 366</td></tr>
+<tr>
+<td>%u</td>
+<td>ISO-8601 numeric representation of the day of the week</td>
+<td>1 (for Monday) through 7 (for Sunday)</td></tr>
+<tr>
+<td>%w</td>
+<td>Numeric representation of the day of the week</td>
+<td>0 (for Sunday) through 6 (for Saturday)</td></tr>
+<tr>
+<td>	Week</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>%U</td>
+<td>Week number of the given year, starting with the first Sunday as the first week</td>
+<td>13 (for the 13th full week of the year)</td></tr>
+<tr>
+<td>%V</td>
+<td>ISO-8601:1988 week number of the given year, starting with the first week of the year with at least 4 weekdays, with Monday being the start of the week</td>
+<td>01 through 53 (where 53 accounts for an overlapping week)</td></tr>
+<tr>
+<td>%W</td>
+<td>A numeric representation of the week of the year, starting with the first Monday as the first week</td>
+<td>46 (for the 46th week of the year beginning with a Monday)</td></tr>
+<tr>
+<td>	Month</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>%b</td>
+<td>bbreviated month name, based on the locale</td>
+<td>Jan through Dec</td></tr>
+<tr>
+<td>%B</td>
+<td>Full month name, based on the locale</td>
+<td>January through December</td></tr>
+<tr>
+<td>%h</td>
+<td>Abbreviated month name, based on the locale (an alias of %b)</td>
+<td>Jan through Dec</td></tr>
+<tr>
+<td>%m</td>
+<td>Two digit representation of the month</td>
+<td>01 (for January) through 12 (for December)</td></tr>
+<tr>
+<td>	Year</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>%C</td>
+<td>Two digit representation of the century (year divided by 100, truncated to an integer)</td>
+<td>19 for the 20th Century</td></tr>
+<tr>
+<td>%g</td>
+<td>Two digit representation of the year going by ISO-8601:1988 standards (see %V)</td>
+<td>Example: 09 for the week of January 6, 2009</td></tr>
+<tr>
+<td>%G</td>
+<td>The full four-digit version of %g</td>
+<td>Example: 2008 for the week of January 3, 2009</td></tr>
+<tr>
+<td>%y</td>
+<td>Two digit representation of the year</td>
+<td>Example: 09 for 2009, 79 for 1979</td></tr>
+<tr>
+<td>%Y</td>
+<td>Four digit representation for the year</td>
+<td>Example: 2038</td></tr>
+<tr>
+<td>	Time</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>%H</td>
+<td>Two digit representation of the hour in 24-hour format</td>
+<td>00 through 23</td></tr>
+<tr>
+<td>%I</td>
+<td>Two digit representation of the hour in 12-hour format</td>
+<td>01 through 12</td></tr>
+<tr>
+<td>%l (lower-case 'L')</td>
+<td>Hour in 12-hour format, with a space preceding single digits</td>
+<td>1 through 12</td></tr>
+<tr>
+<td>%M</td>
+<td>Two digit representation of the minute</td>
+<td>00 through 59</td></tr>
+<tr>
+<td>%p</td>
+<td>UPPER-CASE 'AM' or 'PM' based on the given time</td>
+<td>Example: AM for 00:31, PM for 22:23</td></tr>
+<tr>
+<td>%P</td>
+<td>lower-case 'am' or 'pm' based on the given time</td>
+<td>Example: am for 00:31, pm for 22:23</td></tr>
+<tr>
+<td>%r</td>
+<td>Same as "%I:%M:%S %p"</td>
+<td>Example: 09:34:17 PM for 21:34:17</td></tr>
+<tr>
+<td>%R</td>
+<td>Same as "%H:%M"</td>
+<td>Example: 00:35 for 12:35 AM, 16:44 for 4:44 PM</td></tr>
+<tr>
+<td>%S</td>
+<td>Two digit representation of the second</td>
+<td>00 through 59</td></tr>
+<tr>
+<td>%T</td>
+<td>Same as "%H:%M:%S"</td>
+<td>Example: 21:34:17 for 09:34:17 PM</td></tr>
+<tr>
+<td>%X</td>
+<td>Preferred time representation based on locale, without the date</td>
+<td>Example: 03:59:16 or 15:59:16</td></tr>
+<tr>
+<td>%z</td>
+<td>The time zone offset. Not implemented as described on Windows. See below for more information.</td>
+<td>Example: -0500 for US Eastern Time</td></tr>
+<tr>
+<td>%Z</td>
+<td>The time zone abbreviation. Not implemented as described on Windows. See below for more information.</td>
+<td>Example: EST for Eastern Time</td></tr>
+<tr>
+<td>Time and Date Stamps</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>%c</td>
+<td>Preferred date and time stamp based on locale</td>
+<td>Example: Tue Feb 5 00:45:10 2009 for February 5, 2009 at 12:45:10 AM</td></tr>
+<tr>
+<td>%D</td>
+<td>Same as "%m/%d/%y"</td>
+<td>Example: 02/05/09 for February 5, 2009</td></tr>
+<tr>
+<td>%F</td>
+<td>Same as "%Y-%m-%d" (commonly used in database datestamps)</td>
+<td>Example: 2009-02-05 for February 5, 2009</td></tr>
+<tr>
+<td>%s</td>
+<td>Unix Epoch Time timestamp (same as the time() function)</td>
+<td>Example: 305815200 for September 10, 1979 08:40:00 AM</td></tr>
+<tr>
+<td>%x</td>
+<td>Preferred date representation based on locale, without the time</td>
+<td>Example: 02/05/09 for February 5, 2009</td></tr>
+<tr>
+<td>	Miscellaneous</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>%n</td>
+<td>A newline character ("\n")</td>
+<td>---</td></tr>
+<tr>
+<td>%t</td>
+<td>A Tab character ("\t")</td>
+<td>---</td></tr>
+<tr>
+<td>%%</td>
+<td>A literal percentage character ("%")</td>
+<td>---</td></tr>
+</tbody></table>
+
+<p>Maximum length of this parameter is 1023 characters.</p></td>
+</tr>
+
+<tr>
+<td>timestamp</td>
+<td>The optional timestamp parameter is an integer Unix timestamp that defaults to the current local time if a timestamp is not given. In other words, it defaults to the value of time().</td>
+</tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>Returns a string formatted according format using the given timestamp or the current local time if no timestamp is given. Month and weekday names and other language-dependent strings respect the current locale set with setlocale().</p>
+
+<h4>Examples</h4><hr>
+<p>This example will work if you have the respective locales installed in your system.
+<br>
+Example #2 ISO 8601:1988 week number example</p>
+	<pre><code class="php">
+setlocale(LC_TIME, "C");
+echo strftime("%A");
+setlocale(LC_TIME, "fi_FI");
+echo strftime(" in Finnish is %A,");
+setlocale(LC_TIME, "fr_FR");
+echo strftime(" in French %A and");
+setlocale(LC_TIME, "de_DE");
+echo strftime(" in German %A.\n");
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'><pre>
+/*     December 2002 / January 2003
+ISOWk  M   Tu  W   Thu F   Sa  Su
+----- ----------------------------
+51     16  17  18  19  20  21  22
+52     23  24  25  26  27  28  29
+1      30  31   1   2   3   4   5
+2       6   7   8   9  10  11  12
+3      13  14  15  16  17  18  19   */
+
+// Outputs: 12/28/2002 - %V,%G,%Y = 52,2002,2002
+echo "12/28/2002 - %V,%G,%Y = " . strftime("%V,%G,%Y", strtotime("12/28/2002")) . "\n";
+
+// Outputs: 12/30/2002 - %V,%G,%Y = 1,2003,2002
+echo "12/30/2002 - %V,%G,%Y = " . strftime("%V,%G,%Y", strtotime("12/30/2002")) . "\n";
+
+// Outputs: 1/3/2003 - %V,%G,%Y = 1,2003,2003
+echo "1/3/2003 - %V,%G,%Y = " . strftime("%V,%G,%Y",strtotime("1/3/2003")) . "\n";
+
+// Outputs: 1/10/2003 - %V,%G,%Y = 2,2003,2003
+echo "1/10/2003 - %V,%G,%Y = " . strftime("%V,%G,%Y",strtotime("1/10/2003")) . "\n";
+
+
+
+/*     December 2004 / January 2005
+ISOWk  M   Tu  W   Thu F   Sa  Su
+----- ----------------------------
+51     13  14  15  16  17  18  19
+52     20  21  22  23  24  25  26
+53     27  28  29  30  31   1   2
+1       3   4   5   6   7   8   9
+2      10  11  12  13  14  15  16   */
+
+// Outputs: 12/23/2004 - %V,%G,%Y = 52,2004,2004
+echo "12/23/2004 - %V,%G,%Y = " . strftime("%V,%G,%Y",strtotime("12/23/2004")) . "\n";
+
+// Outputs: 12/31/2004 - %V,%G,%Y = 53,2004,2004
+echo "12/31/2004 - %V,%G,%Y = " . strftime("%V,%G,%Y",strtotime("12/31/2004")) . "\n";
+
+// Outputs: 1/2/2005 - %V,%G,%Y = 53,2004,2005
+echo "1/2/2005 - %V,%G,%Y = " . strftime("%V,%G,%Y",strtotime("1/2/2005")) . "\n";
+
+// Outputs: 1/3/2005 - %V,%G,%Y = 1,2005,2005
+echo "1/3/2005 - %V,%G,%Y = " . strftime("%V,%G,%Y",strtotime("1/3/2005")) . "\n";
+
+</pre></td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-gmstrftime">jgmstrftime</h2><hr>
+    <p>(PHP 5 >= 5.1.0, PHP 7)<br>
+jgmstrftime — Format a GMT/UTC time/date according to locale settings</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	string jgmstrftime ( string $format [, int $timestamp = time() ] )
+	</code></pre>
+	
+	<p>Behaves the same as strftime() except that the time returned is Greenwich Mean Time (GMT). For example, when run in Eastern Standard Time (GMT -0500), the first line below prints "Dec 31 1998 20:00:00", while the second prints "Jan 01 1999 01:00:00".
+</p>
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>format</td>
+<td>See description in jstrftime().</td>
+</tr>
+<tr>
+<td>timestamp</td>
+<td>The optional timestamp parameter is an integer Unix timestamp that defaults to the current local time if a timestamp is not given. In other words, it defaults to the value of time().</td>
+</tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>Returns a string formatted according to the given format string using the given timestamp or the current local time if no timestamp is given. Month and weekday names and other language dependent strings respect the current locale set with setlocale().</p>
+
+<h4>Examples</h4><hr>
+<p>Example #1 gmstrftime() example</p>
+	<pre><code class="php">
+setlocale(LC_TIME, 'en_US');
+echo strftime("%b %d %Y %H:%M:%S", mktime(20, 0, 0, 12, 31, 98)) . "\n";
+echo gmstrftime("%b %d %Y %H:%M:%S", mktime(20, 0, 0, 12, 31, 98)) . "\n";
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'><pre>
+
+</pre></td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-date">jdate</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+date — Format a local time/date</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	string jdate ( string $format [, int $timestamp = time() ] )
+	</code></pre>
+	
+	<p>Returns a string formatted according to the given format string using the given integer timestamp or the current time if no timestamp is given. In other words, timestamp is optional and defaults to the value of time().
+</p>
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>format</td>
+<td>The format of the outputted date string. See the formatting options below. There are also several predefined date constants that may be used instead, so for example DATE_RSS contains the format string 'D, d M Y H:i:s'.
+<br>
+The following characters are recognized in the format parameter string
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>format</th>
+            <th>Description</th>
+            <th>Example returned values</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>	Day</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>d</td>
+<td>Day of the month, 2 digits with leading zeros</td>
+<td>01 to 31</td></tr>
+<tr>
+<td>D</td>
+<td>A textual representation of a day, three letters</td>
+<td>Mon through Sun</td></tr>
+<tr>
+<td>j</td>
+<td>Day of the month without leading zeros</td>
+<td>1 to 31</td></tr>
+<tr>
+<td>l (lowercase 'L')</td>
+<td>A full textual representation of the day of the week</td>
+<td>Sunday through Saturday</td></tr>
+<tr>
+<td>N</td>
+<td>ISO-8601 numeric representation of the day of the week (added in PHP 5.1.0)</td>
+<td>1 (for Monday) through 7 (for Sunday)</td></tr>
+<tr>
+<td>S</td>
+<td>English ordinal suffix for the day of the month, 2 characters</td>
+<td>st, nd, rd or th. Works well with j</td></tr>
+<tr>
+<td>w</td>
+<td>Numeric representation of the day of the week</td>
+<td>0 (for Sunday) through 6 (for Saturday)</td></tr>
+<tr>
+<td>z</td>
+<td>The day of the year (starting from 0)</td>
+<td>0 through 365</td></tr>
+<tr>
+<td>	Week</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>W</td>
+<td>ISO-8601 week number of year, weeks starting on Monday (added in PHP 4.1.0)</td>
+<td>Example: 42 (the 42nd week in the year)</td></tr>
+<tr>
+<td>	Month</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>F</td>
+<td>A full textual representation of a month, such as January or March</td>
+<td>January through December</td></tr>
+<tr>
+<td>m</td>
+<td>Numeric representation of a month, with leading zeros</td>
+<td>01 through 12</td></tr>
+<tr>
+<td>M</td>
+<td>A short textual representation of a month, three letters</td>
+<td>Jan through Dec</td></tr>
+<tr>
+<td>n</td>
+<td>Numeric representation of a month, without leading zeros</td>
+<td>1 through 12</td></tr>
+<tr>
+<td>t</td>
+<td>Number of days in the given month</td>
+<td>28 through 31</td></tr>
+<tr>
+<td>	Year</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>L</td>
+<td>Whether it's a leap year</td>
+<td>1 if it is a leap year, 0 otherwise.</td></tr>
+<tr>
+<td>o</td>
+<td>ISO-8601 week-numbering year. This has the same value as Y, except that if the ISO week number (W) belongs to the previous or next year, that year is used instead. (added in PHP 5.1.0)</td>
+<td>Examples: 1999 or 2003</td></tr>
+<tr>
+<td>Y</td>
+<td>A full numeric representation of a year, 4 digits</td>
+<td>Examples: 1999 or 2003</td></tr>
+<tr>
+<td>y</td>
+<td>A two digit representation of a year</td>
+<td>Examples: 99 or 03</td></tr>
+<tr>
+<td>	Time</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>a</td>
+<td>Lowercase Ante meridiem and Post meridiem</td>
+<td>am or pm</td></tr>
+<tr>
+<td>A</td>
+<td>Uppercase Ante meridiem and Post meridiem</td>
+<td>AM or PM</td></tr>
+<tr>
+<td>B</td>
+<td>Swatch Internet time</td>
+<td>000 through 999</td></tr>
+<tr>
+<td>g</td>
+<td>12-hour format of an hour without leading zeros</td>
+<td>1 through 12</td></tr>
+<tr>
+<td>G</td>
+<td>24-hour format of an hour without leading zeros</td>
+<td>0 through 23</td></tr>
+<tr>
+<td>h</td>
+<td>12-hour format of an hour with leading zeros</td>
+<td>01 through 12</td></tr>
+<tr>
+<td>H</td>
+<td>24-hour format of an hour with leading zeros</td>
+<td>00 through 23</td></tr>
+<tr>
+<td>i</td>
+<td>Minutes with leading zeros</td>
+<td>00 to 59</td></tr>
+<tr>
+<td>s</td>
+<td>Seconds, with leading zeros</td>
+<td>00 through 59</td></tr>
+<tr>
+<td>u</td>
+<td>Microseconds (added in PHP 5.2.2). Note that date() will always generate 000000 since it takes an integer parameter, whereas DateTime::format() does support microseconds if DateTime was created with microseconds.</td>
+<td>Example: 654321</td></tr>
+<tr>
+<td>v</td>
+<td>Milliseconds (added in PHP 7.0.0). Same note applies as for u.</td>
+<td>Example: 654</td></tr>
+<tr>
+<td>	Timezone</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>e</td>
+<td>Timezone identifier (added in PHP 5.1.0)</td>
+<td>Examples: UTC, GMT, Atlantic/Azores</td></tr>
+<tr>
+<td>I (capital i)</td>
+<td>Whether or not the date is in daylight saving time</td>
+<td>1 if Daylight Saving Time, 0 otherwise.</td></tr>
+<tr>
+<td>O</td>
+<td>Difference to Greenwich time (GMT) in hours</td>
+<td>Example: +0200</td></tr>
+<tr>
+<td>P</td>
+<td>Difference to Greenwich time (GMT) with colon between hours and minutes (added in PHP 5.1.3)</td>
+<td>Example: +02:00</td></tr>
+<tr>
+<td>T</td>
+<td>Timezone abbreviation</td>
+<td>Examples: EST, MDT ...</td></tr>
+<tr>
+<td>Z</td>
+<td>Timezone offset in seconds. The offset for timezones west of UTC is always negative, and for those east of UTC is always positive.</td>
+<td>-43200 through 50400</td></tr>
+<tr>
+<td>	Full Date/Time</td>
+<td>---</td>
+<td>---</td></tr>
+<tr>
+<td>c</td>
+<td>ISO 8601 date (added in PHP 5)</td>
+<td>2004-02-12T15:19:21+00:00</td></tr>
+<tr>
+<td>r</td>
+<td>» RFC 2822 formatted date</td>
+<td>Example: Thu, 21 Dec 2000 16:01:07 +0200</td></tr>
+<tr>
+<td>U</td>
+<td>Seconds since the Unix Epoch (January 1 1970 00:00:00 GMT)</td>
+<td>See also time()</td></tr>
+
+</tbody></table>
+
+<p>Unrecognized characters in the format string will be printed as-is. The Z format will always return 0 when using gmdate().</p></td>
+</tr>
+
+<tr>
+<td>timestamp</td>
+<td>The optional timestamp parameter is an integer Unix timestamp that defaults to the current local time if a timestamp is not given. In other words, it defaults to the value of time().</td>
+</tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>Returns a formatted date string. If a non-numeric value is used for timestamp, FALSE is returned and an E_WARNING level error is emitted.</p>
+
+<h4>Examples</h4><hr>
+<p>This example will work if you have the respective locales installed in your system.
+<br>
+Example #1 date() examples</p>
+	<pre><code class="php">
+// Assuming today is March 10th, 2001, 5:16:18 pm, and that we are in the
+// Mountain Standard Time (MST) Time Zone
+
+$today = date("F j, Y, g:i a");                 // March 10, 2001, 5:16 pm
+$today = date("m.d.y");                         // 03.10.01
+$today = date("j, n, Y");                       // 10, 3, 2001
+$today = date("Ymd");                           // 20010310
+$today = date('h-i-s, j-m-y, it is w Day');     // 05-16-18, 10-03-01, 1631 1618 6 Satpm01
+$today = date('\i\t \i\s \t\h\e jS \d\a\y.');   // it is the 10th day.
+$today = date("D M j G:i:s T Y");               // Sat Mar 10 17:16:18 MST 2001
+$today = date('H:m:s \m \i\s\ \m\o\n\t\h');     // 17:03:18 m is month
+$today = date("H:i:s");                         // 17:16:18
+$today = date("Y-m-d H:i:s");                   // 2001-03-10 17:16:18 (the MySQL DATETIME format)
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'><pre>
+March 10, 2001, 5:16 pm
+03.10.01
+10, 3, 2001
+20010310
+05-16-18, 10-03-01, 1631 1618 6 Satpm01
+it is the 10th day.
+Sat Mar 10 17:16:18 MST 2001
+17:03:18 m is month
+17:16:18
+2001-03-10 17:16:18 (the MySQL DATETIME format)
+</pre></td></tr>
+</tbody></table> 
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-gmdate">jgmdate</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jgmdate — Format a GMT/UTC date/time</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	string jgmdate ( string $format [, int $timestamp = time() ] )
+	</code></pre>
+	
+	<p>Identical to the date() function except that the time returned is Greenwich Mean Time (GMT).
+</p>
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>format</td>
+<td>The format of the outputted date string. See the formatting options for the date() function.
+</td>
+</tr>
+
+<tr>
+<td>timestamp</td>
+<td>The optional timestamp parameter is an integer Unix timestamp that defaults to the current local time if a timestamp is not given. In other words, it defaults to the value of time().</td>
+</tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>Returns a formatted date string. If a non-numeric value is used for timestamp, FALSE is returned and an E_WARNING level error is emitted.</p>
+
+<h4>Examples</h4><hr>
+<p>This example will work if you have the respective locales installed in your system.
+<br>
+Example #1 gmdate() example
+
+When run in Finland (GMT +0200), the first line below prints "Jan 01 1998 00:00:00", while the second prints "Dec 31 1997 22:00:00".</p>
+	<pre><code class="php">
+echo date("M d Y H:i:s", mktime(0, 0, 0, 1, 1, 1998));
+echo gmdate("M d Y H:i:s", mktime(0, 0, 0, 1, 1, 1998));
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'><pre>
+
+</pre></td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-getdate">jgetdate</h2><hr>
+    <p>(PHP 5 >= 5.1.0, PHP 7)<br>
+jgetdate — Get date/time information</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	array jgetdate ([ int $timestamp = time() ] )
+	</code></pre>
+	
+	<p>Returns an associative array containing the date information of the timestamp, or the current local time if no timestamp is given.
+</p><p>
+Month and weekday names and other language dependent strings respect the current locale set with setlocale() (LC_TIME).</p>
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>timestamp</td>
+<td>integer</td>
+<td>
+The optional timestamp parameter is an integer Unix timestamp that defaults to the current local time if a timestamp is not given. In other words, it defaults to the value of time().</td>
+<td></td></tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>Returns an associative array of information related to the timestamp. Elements from the returned associative array are as follows:</p>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Array Key</th>
+            <th>Description</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>seconds</td>
+<td>Numeric representation of seconds</td>
+<td>0 to 59</td></tr>
+<tr>
+<td>minutes</td>
+<td>Numeric representation of minutes</td>
+<td>0 to 59</td></tr>
+<tr>
+<td>hours</td>
+<td>Numeric representation of hours</td>
+<td>0 to 23</td></tr>
+<tr>
+<td>mday</td>
+<td>Numeric representation of the day of the month</td>
+<td>1 to 31</td></tr>
+<tr>
+<td>wday</td>
+<td>Numeric representation of the day of the week</td>
+<td>0 (for Sunday) through 6 (for Saturday)</td></tr>
+<tr>
+<td>mon</td>
+<td>Numeric representation of a month</td>
+<td>1 through 12</td></tr>
+<tr>
+<td>year</td>
+<td>A full numeric representation of a year, 4 digits</td>
+<td>Examples: 1999 or 2003</td></tr>
+<tr>
+<td>yday</td>
+<td>Numeric representation of the day of the year</td>
+<td>0 through 365</td></tr>
+<tr>
+<td>weekday</td>
+<td>A full textual representation of the day of the week</td>
+<td>Sunday through Saturday</td></tr>
+<tr>
+<td>month</td>
+<td>A full textual representation of a month, such as January or March</td>
+<td>January through December</td></tr>
+<tr>
+<td>0</td>
+<td>Seconds since the Unix Epoch, similar to the values returned by time() and used by date().</td>
+<td>System Dependent, typically -2147483648 through 2147483647.</td></tr>
+
+
+</tbody></table>
+
+<h4>Examples</h4><hr>
+	<pre><code class="php">
+$today = getdate();
+print_r($today);
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>
+<pre>
+Array
+(
+    [seconds] => 40
+    [minutes] => 58
+    [hours]   => 21
+    [mday]    => 17
+    [wday]    => 2
+    [mon]     => 6
+    [year]    => 2003
+    [yday]    => 167
+    [weekday] => Tuesday
+    [month]   => June
+    [0]       => 1055901520
+)
+</pre>
+</td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-gettimeofday">jgettimeofday</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jgettimeofday — Get current time</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	mixed gettimeofday ([ bool $return_float = FALSE ] )
+	</code></pre>
+	
+	<p>This is an interface to gettimeofday(2). It returns an associative array containing the data returned from the system call.</p>
+	
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>return_float</td>
+<td>boolean</td>
+<td>
+When set to TRUE, a float instead of an array is returned.</td>
+<td></td></tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>By default an array is returned. If return_float is set, then a float is returned.</p>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Array keys</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>sec</td>
+<td>seconds since the Unix Epoch</td>
+</tr>
+<tr>
+<td>usec</td>
+<td>microseconds</td>
+</tr>
+<tr>
+<td>minuteswest</td>
+<td>minutes west of Greenwich</td>
+</tr>
+<tr>
+<td>minuteseast</td>
+<td>minutes east of Greenwich</td>
+</tr>
+<tr>
+<td>dsttime</td>
+<td>type of dst correction</td>
+</tr>
+
+</tbody></table>
+
+<h4>Examples</h4><hr>
+	<pre><code class="php">
+$print_r(gettimeofday());
+
+echo gettimeofday(true);
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>
+<pre>
+>Array
+(
+    [sec] => 1073504408
+    [usec] => 238215
+    [minuteswest] => 0
+    [dsttime] => 1
+)
+
+1073504408.23910
+</pre>
+</td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-mktime">jmktime</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jmktime — Get Unix timestamp for a date</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	int jmktime ([ int $hour = jdate("H") [, int $minute = jdate("i") [, int $second = jdate("s") [, int $month = jdate("n") [, int $day = jdate("j") [, int $year = jdate("Y") ]]]]]] )
+	</code></pre>
+	
+	<p>Returns the Unix timestamp corresponding to the arguments given. This timestamp is a long integer containing the number of seconds between the Unix Epoch (January 1 1970 00:00:00 GMT) and the time specified.
+</p><p>
+Arguments may be left out in order from right to left; any arguments thus omitted will be set to the current value according to the local date and time.</p>
+	
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>hour</td>
+<td>integer</td>
+<td>The number of the hour relative to the start of the day determined by month, day and year. Negative values reference the hour before midnight of the day in question. Values greater than 23 reference the appropriate hour in the following day(s).</td>
+<td></td></tr><tr>
+<td>minute</td>
+<td>integer</td>
+<td>The number of the minute relative to the start of the hour. Negative values reference the minute in the previous hour. Values greater than 59 reference the appropriate minute in the following hour(s).</td>
+<td></td></tr><tr>
+<td>second</td>
+<td>integer</td>
+<td>The number of seconds relative to the start of the minute. Negative values reference the second in the previous minute. Values greater than 59 reference the appropriate second in the following minute(s).</td>
+<td></td></tr><tr>
+<td>day</td>
+<td>integer</td>
+<td>The number of the day relative to the end of the previous month. Values 1 to 28, 29, 30 or 31 (depending upon the month) reference the normal days in the relevant month. Values less than 1 (including negative values) reference the days in the previous month, so 0 is the last day of the previous month, -1 is the day before that, etc. Values greater than the number of days in the relevant month reference the appropriate day in the following month(s).</td>
+<td></td></tr><tr>
+<td>month</td>
+<td>integer</td>
+<td>The number of the month relative to the end of the previous year. Values 1 to 12 reference the normal calendar months of the year in question. Values less than 1 (including negative values) reference the months in the previous year in reverse order, so 0 is December, -1 is November, etc. Values greater than 12 reference the appropriate month in the following year(s).</td>
+<td></td></tr><tr>
+<td>year</td>
+<td>integer</td>
+<td>The number of the year, may be a two or four digit value, with values between 0-69 mapping to 2000-2069 and 70-100 to 1970-2000. On systems where time_t is a 32bit signed integer, as most common today, the valid range for year is somewhere between 1901 and 2038. However, before PHP 5.1.0 this range was limited from 1970 to 2038 on some systems (e.g. Windows).</td>
+<td></td></tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>mktime() returns the Unix timestamp of the arguments given. If the arguments are invalid, the function returns FALSE (before PHP 5.1 it returned -1).</p>
+
+<h4>Examples</h4><hr>
+	<pre><code class="php">
+echo date("M-d-Y", mktime(0, 0, 0, 12, 32, 1997));
+echo date("M-d-Y", mktime(0, 0, 0, 13, 1, 1997));
+echo date("M-d-Y", mktime(0, 0, 0, 1, 1, 1998));
+echo date("M-d-Y", mktime(0, 0, 0, 1, 1, 98));
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>
+<pre>
+
+</pre>
+</td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-gmmktime">jgmmktime</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jgmmktime — Get Unix timestamp for a GMT date</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	int jgmmktime ([ int $hour = jgmdate("H") [, int $minute = jgmdate("i") [, int $second = jgmdate("s") [, int $month = jgmdate("n") [, int $day = jgmdate("j") [, int $year = jgmdate("Y") ]]]]]] )
+	</code></pre>
+	
+	<p>Identical to mktime() except the passed parameters represents a GMT date. gmmktime() internally uses mktime() so only times valid in derived local time can be used.
+</p><p>Like mktime(), arguments may be left out in order from right to left, with any omitted arguments being set to the current corresponding GMT value.
+</p>
+	
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>hour</td>
+<td>integer</td>
+<td>The number of the hour relative to the start of the day determined by month, day and year. Negative values reference the hour before midnight of the day in question. Values greater than 23 reference the appropriate hour in the following day(s).</td>
+<td></td></tr><tr>
+<td>minute</td>
+<td>integer</td>
+<td>The number of the minute relative to the start of the hour. Negative values reference the minute in the previous hour. Values greater than 59 reference the appropriate minute in the following hour(s).</td>
+<td></td></tr><tr>
+<td>second</td>
+<td>integer</td>
+<td>The number of seconds relative to the start of the minute. Negative values reference the second in the previous minute. Values greater than 59 reference the appropriate second in the following minute(s).</td>
+<td></td></tr><tr>
+<td>day</td>
+<td>integer</td>
+<td>The number of the day relative to the end of the previous month. Values 1 to 28, 29, 30 or 31 (depending upon the month) reference the normal days in the relevant month. Values less than 1 (including negative values) reference the days in the previous month, so 0 is the last day of the previous month, -1 is the day before that, etc. Values greater than the number of days in the relevant month reference the appropriate day in the following month(s).</td>
+<td></td></tr><tr>
+<td>month</td>
+<td>integer</td>
+<td>The number of the month relative to the end of the previous year. Values 1 to 12 reference the normal calendar months of the year in question. Values less than 1 (including negative values) reference the months in the previous year in reverse order, so 0 is December, -1 is November, etc. Values greater than 12 reference the appropriate month in the following year(s).</td>
+<td></td></tr><tr>
+<td>year</td>
+<td>integer</td>
+<td>The year</td>
+<td></td></tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>Returns a integer Unix timestamp.</p>
+
+<h4>Examples</h4><hr>
+	<pre><code class="php">
+// Prints: July 1, 2000 is on a Saturday
+echo "July 1, 2000 is on a " . date("l", gmmktime(0, 0, 0, 7, 1, 2000));
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>
+<pre>
+
+</pre>
+</td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+
+<hr>
+<br>
+
+<h2 id="3-localtime">jlocaltime</h2><hr>
+    <p>(PHP 4, PHP 5, PHP 7)<br>
+jlocaltime — Get the local time</p>
+
+<h4>Description</h4><hr>
+	<pre><code class="php">
+	Array jlocaltime ([ int $timestamp = time() [, bool $is_associative = false ]] )
+	</code></pre>
+	
+	<p>The localtime() function returns an array identical to that of the structure returned by the C function call.</p>
+	
+<h4>Parameters</h4><hr>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Parameters</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+<tr>
+<td>timestamp</td>
+<td>integer</td>
+<td>
+The optional timestamp parameter is an integer Unix timestamp that defaults to the current local time if a timestamp is not given. In other words, it defaults to the value of time().</td>
+<td></td></tr>
+<tr>
+<td>is_associative</td>
+<td>boolean</td>
+<td>
+If set to FALSE or not supplied then the array is returned as a regular, numerically indexed array. If the argument is set to TRUE then localtime() returns an associative array containing all the different elements of the structure returned by the C function call to localtime. The names of the different keys of the associative array are as follows:
+</td>
+<td></td></tr>
+</tbody></table>
+
+<h4>Return Values</h4><hr>
+<p>By default an array is returned Without Key. If is_associative is set, then an array is returned By Key.</p>
+<table class="table table-striped table-bordered table-responsive">
+<thead>
+          <tr>
+            <th>Array keys</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+<tbody>
+
+<tr>
+<td>tm_sec</td>
+<td>seconds, 0 to 59</td>
+</tr>
+<tr>
+<td>tm_min</td>
+<td>minutes, 0 to 59</td>
+</tr>
+<tr>
+<td>tm_hour</td>
+<td>hours, 0 to 23</td>
+</tr>
+<tr>
+<td>tm_mday</td>
+<td>day of the month, 1 to 31</td>
+</tr>
+<tr>
+<td>tm_mon</td>
+<td>month of the year, 0 (Jan) to 11 (Dec)</td>
+</tr>
+<tr>
+<td>tm_year</td>
+<td>years since 1900</td>
+</tr>
+<tr>
+<td>tm_wday</td>
+<td>day of the week, 0 (Sun) to 6 (Sat)</td>
+</tr>
+<tr>
+<td>tm_yday</td>
+<td>day of the year, 0 to 365</td>
+</tr>
+<tr>
+<td>tm_isdst</td>
+<td>is daylight savings time in effect? Positive if yes, 0 if not, negative if unknown.</td>
+</tr>
+
+</tbody></table>
+
+<h4>Examples</h4><hr>
+<p>Example #1 localtime() example</p>
+	<pre><code class="php">
+$localtime = localtime();
+$localtime_assoc = localtime(time(), true);
+print_r($localtime);
+print_r($localtime_assoc);
+	</code></pre>
+<p>The above example will output something similar to:</p>
+ <table class="table table-striped table-bordered table-responsive">
+<tbody>
+<tr>
+<td dir='ltr'>
+<pre>
+Array
+(
+    [0] => 24
+    [1] => 3
+    [2] => 19
+    [3] => 3
+    [4] => 3
+    [5] => 105
+    [6] => 0
+    [7] => 92
+    [8] => 1
+)
+
+Array
+(
+    [tm_sec] => 24
+    [tm_min] => 3
+    [tm_hour] => 19
+    [tm_mday] => 3
+    [tm_mon] => 3
+    [tm_year] => 105
+    [tm_wday] => 0
+    [tm_yday] => 92
+    [tm_isdst] => 1
+)
+</pre>
+</td></tr>
+</tbody></table> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+	
+	
+    <!-- Footer
+    ================================================== -->
+    <footer class="bs-footer" role="contentinfo">
+      <div class="container">
+        <div class="bs-social">
+  <ul class="bs-social-buttons">
+    <li>
+      <!-- <iframe class="github-btn" src="http://ghbtns.com/github-btn.html?user=twbs&amp;repo=bootstrap&amp;type=watch&amp;count=true" width="100" height="20" title="Star on GitHub"></iframe> -->
+    </li>
+    <li>
+      <!-- <iframe class="github-btn" src="http://ghbtns.com/github-btn.html?user=twbs&amp;repo=bootstrap&amp;type=fork&amp;count=true" width="102" height="20" title="Fork on GitHub"></iframe> -->
+    </li>
+    <li class="follow-btn">
+      <a href="https://twitter.com/twbootstrap" class="twitter-follow-button" data-link-color="#0069D6" data-show-count="true">Follow @twbootstrap</a>
+    </li>
+    <li class="tweet-btn">
+      <a href="https://twitter.com/share" class="twitter-share-button" data-url="http://getbootstrap.com/" data-count="horizontal" data-via="twbootstrap" data-related="mdo:Creator of Twitter Bootstrap">Tweet</a>
+    </li>
+  </ul>
+</div>
+
+
+        <p>Designed and built with all the love in the world by <a href="http://twitter.com/mdo" target="_blank">@mdo</a> and <a href="http://twitter.com/fat" target="_blank">@fat</a>.</p>
+        <p>Code licensed under <a href="http://www.apache.org/licenses/LICENSE-2.0" target="_blank">Apache License v2.0</a>, documentation under <a href="http://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+        <ul class="footer-links">
+          <li>Currently v3.0.3</li>
+          <li class="muted">&middot;</li>
+          <li><a href="../2.3.2/">Bootstrap 2.3.2 docs</a></li>
+          <li class="muted">&middot;</li>
+          <li><a href="http://blog.getbootstrap.com">Blog</a></li>
+          <li class="muted">&middot;</li>
+          <li><a href="https://github.com/twbs/bootstrap/issues?state=open">Issues</a></li>
+          <li class="muted">&middot;</li>
+          <li><a href="https://github.com/twbs/bootstrap/releases">Releases</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- JS and analytics only. -->
+    <!-- Bootstrap core JavaScript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="./docs-assets/js/jquery.min.js"></script>
+<script src="./dist/js/bootstrap.js"></script>
+
+<script src="./docs-assets/js/holder.js"></script>
+
+<script src="./docs-assets/js/application.js"></script>
+
+
+
+
+<!-- <script>
+  window.twttr = (function (d,s,id) {
+    var t, js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return; js=d.createElement(s); js.id=id; js.async=1;
+    js.src="https://platform.twitter.com/widgets.js"; fjs.parentNode.insertBefore(js, fjs);
+    return window.twttr || (t = { _e: [], ready: function(f){ t._e.push(f) } });
+  }(document, "script", "twitter-wjs"));
+</script>-->
+
+<!-- Analytics
+================================================== -->
+<!-- <script>
+  var _gauges = _gauges || [];
+  (function() {
+    var t   = document.createElement('script');
+    t.async = true;
+    t.id    = 'gauges-tracker';
+    t.setAttribute('data-site-id', '4f0dc9fef5a1f55508000013');
+    t.src = '//secure.gaug.es/track.js';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(t, s);
+  })();
+</script> -->
+
+
+  </body>
+</html>l>
