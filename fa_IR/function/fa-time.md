@@ -44,6 +44,8 @@ echo 'Next Week: '. sdate('Y-m-d', sstrtotime('+1 week' ,$nextWeek)) ."\n";
 <div dir="ltr">
 
 >Now:       1395-12-01
+
 >Next Week: 1395-12-08
+
 >Next Week: 1395-12-15
 </div>
