@@ -8,8 +8,8 @@ scheckdate — اعتبارسنجی تاریخ هجری شمسی
 <div dir="ltr">
 
 ```php
-	bool shcheckdate ( int $year , int $month , int $day );
-	bool scheckdate ( int $year , int $month , int $day );
+bool shcheckdate ( int $year , int $month , int $day );
+bool scheckdate ( int $year , int $month , int $day );
 ```
 </div>
 
@@ -23,17 +23,17 @@ scheckdate — اعتبارسنجی تاریخ هجری شمسی
 |day|تعداد روزهایی که در یک ماه قرار می‌گیرد. (وابسته به پارامتر month)|10 | 20|
 ***
 ### برگردان
-در صورتی که تاریخ وارد شده معتبر باشد مقدار TRUE در غیر این صورت مقدار FALSE خواهد بود.
+در صورتی که تاریخ وارد شده معتبر باشد TRUE در غیر این صورت FALSE خواهد بود.
 ***
 ### مثال
 <div dir="ltr">
 
 ```php
-	//	Laep Year
-	echo jcheckdate ( 1395 ,12 ,30 );	//	true
+//	Laep Year
+echo shcheckdate ( 1395 ,12 ,30 );	//	true
 		
-	//	No Laep Year
-	echo jcheckdate ( 1396 ,12 ,30 );	//	false
+//	No Laep Year
+echo scheckdate ( 1396 ,12 ,30 );	//	false
 ```
 </div>
 
