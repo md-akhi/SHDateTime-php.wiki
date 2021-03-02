@@ -23,6 +23,7 @@
 
 - [لیست توابع](#)
 - [shcheckdate](./fa-checkdate)
+- [shchecktime](./fa-checktime)
 
 </details>
 
