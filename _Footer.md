@@ -1,4 +1,4 @@
-1% complete
+2% complete
 
 <div dir="rtl">
-1% تا تکمیل راهنما
+۲٪ تکمیل شده

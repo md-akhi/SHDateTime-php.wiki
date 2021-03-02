@@ -1,2 +1,0 @@
-<div dir="rtl">
-soon
