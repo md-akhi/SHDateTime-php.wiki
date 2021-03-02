@@ -29,10 +29,8 @@ bool schecktime ( int $hour ,int $minute ,int $second );
 <div dir="ltr">
 
 ```php
-//	Laep Year
 echo shchecktime ( 1395 ,12 ,30 );	//	true
 		
-//	No Laep Year
 echo schecktime ( 1396 ,12 ,30 );	//	false
 ```
 </div>
