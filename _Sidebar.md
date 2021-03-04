@@ -29,14 +29,8 @@
 
 </details>
 
-<details>
-    <summary>
-    ثوابت
-    </summary>
-
+ثوابت
 - [لیست ثوابت](./fa-const-list)
-
-</details>
 
 <details>
     <summary>
